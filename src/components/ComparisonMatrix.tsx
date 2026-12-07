@@ -1,5 +1,6 @@
 import { Download, ExternalLink, FolderGit2 } from 'lucide-react';
 import { PLATFORM_LABELS, type ProjectItem } from '../data/projects';
+import { LazyImage } from './LazyImage';
 
 interface ComparisonMatrixProps {
   projects: ProjectItem[];
@@ -43,7 +44,13 @@ export function ComparisonMatrix({ projects, onOpenDetail }: ComparisonMatrixPro
                     }}
                   >
                     <div className="matrix-app-cell">
-                      <img src={project.icon} alt="" loading="lazy" />
+                      <LazyImage
+                        src={project.icon}
+                        alt=""
+                        width={34}
+                        height={34}
+                        className="matrix-icon-box"
+                      />
                       <div>
                         <div style={{ fontWeight: 700 }}>{project.name}</div>
                         <div

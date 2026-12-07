@@ -369,11 +369,8 @@ button {
   box-shadow: var(--shadow-xs);
 }
 
-.spotlight-tab img {
-  width: 18px;
-  height: 18px;
+.spotlight-tab-icon {
   border-radius: 5px;
-  object-fit: cover;
 }
 
 .spotlight-body {
@@ -732,13 +729,6 @@ button {
   box-shadow: var(--shadow-xs);
 }
 
-.card-icon-wrap img {
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-  display: block;
-}
-
 .card-titles {
   min-width: 0;
 }
@@ -951,12 +941,9 @@ button {
   gap: 11px;
 }
 
-.matrix-app-cell img {
-  width: 34px;
-  height: 34px;
+.matrix-icon-box {
   border-radius: 9px;
   border: 1px solid var(--border-subtle);
-  object-fit: cover;
 }
 
 .matrix-dl-group {
@@ -1329,4 +1316,64 @@ button {
 .empty-state h3 {
   margin: 0 0 8px;
   color: var(--text-primary);
+}
+
+/* Lazy Image Placeholder & Fade-In */
+.lazy-image-box {
+  display: inline-block;
+  position: relative;
+  overflow: hidden;
+  flex-shrink: 0;
+  background-color: var(--bg-surface-muted);
+}
+
+.lazy-image-box.is-loading::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    110deg,
+    transparent 20%,
+    rgba(255, 255, 255, 0.38) 50%,
+    transparent 80%
+  );
+  transform: translateX(-100%);
+  animation: lazyShimmer 1.3s ease-in-out infinite;
+}
+
+[data-theme='dark'] .lazy-image-box.is-loading::after {
+  background: linear-gradient(
+    110deg,
+    transparent 20%,
+    rgba(255, 255, 255, 0.08) 50%,
+    transparent 80%
+  );
+}
+
+@keyframes lazyShimmer {
+  100% {
+    transform: translateX(100%);
+  }
+}
+
+.lazy-image-img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+  opacity: 0;
+  transition: opacity 220ms ease;
+}
+
+.lazy-image-box.is-loaded .lazy-image-img {
+  opacity: 1;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .lazy-image-box.is-loading::after {
+    animation: none;
+  }
+  .lazy-image-img {
+    transition: none;
+  }
 }

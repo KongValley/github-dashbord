@@ -8,6 +8,7 @@ import {
   Smartphone,
 } from 'lucide-react';
 import { PLATFORM_LABELS, type ProjectItem } from '../data/projects';
+import { LazyImage } from './LazyImage';
 
 interface ProjectCardProps {
   project: ProjectItem;
@@ -23,9 +24,13 @@ export function ProjectCard({ project, onOpenDetail }: ProjectCardProps) {
     <article className="project-card">
       <div className="card-top">
         <div className="card-identity">
-          <div className="card-icon-wrap">
-            <img src={project.icon} alt={`${project.name} 图标`} loading="lazy" />
-          </div>
+          <LazyImage
+            src={project.icon}
+            alt={`${project.name} 图标`}
+            width={58}
+            height={58}
+            className="card-icon-wrap"
+          />
           <div className="card-titles">
             <h3 className="card-title">
               <span>{project.name}</span>

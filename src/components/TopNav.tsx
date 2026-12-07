@@ -1,5 +1,6 @@
 import { Github, Globe, Moon, Sun } from 'lucide-react';
 import { AUTHOR_PROFILE } from '../data/projects';
+import { LazyImage } from './LazyImage';
 
 interface TopNavProps {
   theme: 'light' | 'dark';
@@ -11,10 +12,13 @@ export function TopNav({ theme, onToggleTheme }: TopNavProps) {
     <header className="topbar">
       <div className="container topbar-inner">
         <a href="#top" className="brand-lockup">
-          <img
+          <LazyImage
             src={AUTHOR_PROFILE.avatarUrl}
             alt={AUTHOR_PROFILE.name}
+            width={36}
+            height={36}
             className="brand-avatar"
+            eager
           />
           <div className="brand-title-group">
             <span className="brand-name">KongValley · Flutter 作品集</span>

@@ -9,6 +9,7 @@ import {
   Sparkles,
 } from 'lucide-react';
 import { AUTHOR_PROFILE, PLATFORM_LABELS, PROJECTS, type ProjectItem } from '../data/projects';
+import { LazyImage } from './LazyImage';
 
 interface HeroSpotlightProps {
   onSelectProject: (project: ProjectItem) => void;
@@ -98,7 +99,14 @@ export function HeroSpotlight({ onSelectProject }: HeroSpotlightProps) {
                 className={`spotlight-tab ${item.id === activeProject.id ? 'active' : ''}`}
                 onClick={() => setActiveId(item.id)}
               >
-                <img src={item.icon} alt="" />
+                <LazyImage
+                  src={item.icon}
+                  alt=""
+                  width={18}
+                  height={18}
+                  className="spotlight-tab-icon"
+                  eager
+                />
                 <span>{item.name.split(' · ')[0]}</span>
               </button>
             ))}
@@ -106,10 +114,14 @@ export function HeroSpotlight({ onSelectProject }: HeroSpotlightProps) {
 
           <div className="spotlight-body">
             <div className="spotlight-head">
-              <img
+              <LazyImage
+                key={activeProject.id}
                 src={activeProject.icon}
                 alt={activeProject.name}
+                width={56}
+                height={56}
                 className="spotlight-icon"
+                eager
               />
               <div>
                 <div className="spotlight-title-row">

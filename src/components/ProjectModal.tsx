@@ -12,6 +12,7 @@ import {
   X,
 } from 'lucide-react';
 import { PLATFORM_LABELS, type ProjectItem } from '../data/projects';
+import { LazyImage } from './LazyImage';
 
 interface ProjectModalProps {
   project: ProjectItem | null;
@@ -65,7 +66,15 @@ export function ProjectModal({ project, onClose, onNavigate }: ProjectModalProps
       <div className="modal-panel">
         <div className="modal-header">
           <div className="modal-title-block">
-            <img src={project.icon} alt="" className="modal-icon" />
+            <LazyImage
+              key={project.id}
+              src={project.icon}
+              alt=""
+              width={66}
+              height={66}
+              className="modal-icon"
+              eager
+            />
             <div>
               <h2 id="modal-project-title" className="modal-title">
                 <span>{project.name}</span>

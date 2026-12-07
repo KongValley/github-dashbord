@@ -9,6 +9,7 @@ import {
 } from 'lucide-react';
 import { ComparisonMatrix } from './components/ComparisonMatrix';
 import { HeroSpotlight } from './components/HeroSpotlight';
+import { LazyImage } from './components/LazyImage';
 import { ProjectCard } from './components/ProjectCard';
 import { ProjectModal } from './components/ProjectModal';
 import { TopNav } from './components/TopNav';
@@ -296,9 +297,11 @@ export function App() {
       <footer id="about-author" className="studio-footer">
         <div className="container footer-grid">
           <div className="author-card">
-            <img
+            <LazyImage
               src={AUTHOR_PROFILE.avatarUrl}
               alt={AUTHOR_PROFILE.name}
+              width={56}
+              height={56}
               className="author-avatar"
             />
             <div>
