@@ -50,7 +50,7 @@ export function TopNav({ theme, onToggleTheme }: TopNavProps) {
             target="_blank"
             rel="noreferrer"
             className="icon-btn"
-            title={`${AUTHOR_PROFILE.blogName} · bitecss.com`}
+            title={`${AUTHOR_PROFILE.blogName} · ${AUTHOR_PROFILE.blogHost}`}
           >
             <Globe size={15} />
             <span>个人博客</span>

@@ -321,10 +321,10 @@ export function App() {
               target="_blank"
               rel="noreferrer"
               className="btn-secondary"
-              title={`${AUTHOR_PROFILE.blogName} · bitecss.com`}
+              title={`${AUTHOR_PROFILE.blogName} · ${AUTHOR_PROFILE.blogHost}`}
             >
               <Globe size={15} />
-              <span>{AUTHOR_PROFILE.blogName} · bitecss.com</span>
+              <span>{AUTHOR_PROFILE.blogName} · {AUTHOR_PROFILE.blogHost}</span>
             </a>
             <a
               href={AUTHOR_PROFILE.githubUrl}
