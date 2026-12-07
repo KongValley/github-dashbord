@@ -53,7 +53,8 @@ export const AUTHOR_PROFILE = {
   bio: "console.log('Hello World!');",
   tagline: '专注于纯本地、零服务端、高响应的跨平台效率与生活工具',
   githubUrl: 'https://github.com/KongValley',
-  blogUrl: 'https://conboo.cn/',
+  blogUrl: 'https://bitecss.com/',
+  blogName: 'BiteCss',
   avatarUrl: './assets/avatar.jpg',
 };
 

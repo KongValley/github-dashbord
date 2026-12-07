@@ -321,9 +321,10 @@ export function App() {
               target="_blank"
               rel="noreferrer"
               className="btn-secondary"
+              title={`${AUTHOR_PROFILE.blogName} · bitecss.com`}
             >
               <Globe size={15} />
-              <span>conboo.cn</span>
+              <span>{AUTHOR_PROFILE.blogName} · bitecss.com</span>
             </a>
             <a
               href={AUTHOR_PROFILE.githubUrl}
