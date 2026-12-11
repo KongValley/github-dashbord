@@ -245,7 +245,7 @@ export function App() {
             {filteredProjects.length === 0 ? (
               <div className="empty-state">
                 <h3>没有匹配的项目</h3>
-                <p>当前筛选条件未匹配到应用，可以清除搜索词或切换分类查看全部十款工具。</p>
+                <p>当前筛选条件未匹配到应用，可以清除搜索词或切换分类查看全部 {PROJECTS.length} 款工具。</p>
                 <button
                   type="button"
                   className="btn-secondary"
@@ -284,7 +284,7 @@ export function App() {
               <div>
                 <h2 className="section-title">全系列版本与下载矩阵</h2>
                 <p className="section-desc">
-                  十款项目全部托管于 GitHub（@KongValley），点击即可直达对应 Releases 安装包或源码仓库。
+                  全部 {PROJECTS.length} 款项目托管于 GitHub（@KongValley），点击即可直达对应 Releases 安装包或源码仓库。
                 </p>
               </div>
             </div>

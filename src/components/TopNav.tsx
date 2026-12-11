@@ -1,5 +1,5 @@
 import { Github, Globe, Moon, Sun } from 'lucide-react';
-import { AUTHOR_PROFILE } from '../data/projects';
+import { AUTHOR_PROFILE, PROJECTS } from '../data/projects';
 import { LazyImage } from './LazyImage';
 
 interface TopNavProps {
@@ -22,13 +22,13 @@ export function TopNav({ theme, onToggleTheme }: TopNavProps) {
           />
           <div className="brand-title-group">
             <span className="brand-name">KongValley · Flutter 作品集</span>
-            <span className="brand-sub">十款纯本地跨平台开源应用 · 大鹏</span>
+            <span className="brand-sub">{PROJECTS.length} 款纯本地开源应用 · 大鹏</span>
           </div>
         </a>
 
         <nav className="nav-links" aria-label="页面导航">
           <a href="#showcase" className="nav-link">
-            全部作品 (10)
+            全部作品 ({PROJECTS.length})
           </a>
           <a href="#release-matrix" className="nav-link">
             版本与下载矩阵

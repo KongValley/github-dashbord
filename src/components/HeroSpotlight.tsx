@@ -16,6 +16,7 @@ interface HeroSpotlightProps {
 }
 
 const FEATURED_PROJECTS = PROJECTS.filter((p) => p.featured);
+const RELEASED_COUNT = PROJECTS.filter((p) => p.assets.length > 0).length;
 
 export function HeroSpotlight({ onSelectProject }: HeroSpotlightProps) {
   const [activeId, setActiveId] = useState<string>(FEATURED_PROJECTS[0]?.id ?? PROJECTS[0].id);
@@ -37,20 +38,20 @@ export function HeroSpotlight({ onSelectProject }: HeroSpotlightProps) {
           </div>
 
           <h1 className="hero-title">
-            十款纯本地跨平台应用，
+            {PROJECTS.length} 款纯本地 Flutter 应用，
             <br />
-            <span className="hero-title-accent">离线可用、轻量克制、直达效率。</span>
+            <span className="hero-title-accent">离线可用、轻量克制、隐私优先。</span>
           </h1>
 
           <p className="hero-desc">
-            集中展示个人近来使用 Flutter 打造并持续迭代的十个核心项目——涵盖 PDF/OFD 标注、Markdown
-            块笔记、局域网快传、TXT 编码整理、文档扫描 OCR、本地漫画与小说阅读、极简记账、运动打卡与
-            BioClock 健康记录。全部坚持<strong>零强制云端、纯本地持久化与原生双端适配</strong>。
+            集中展示个人近来使用 Flutter 打造并持续迭代的 {PROJECTS.length} 个核心项目——涵盖 PDF/OFD
+            标注、Android 隐私输入法、Markdown 块笔记、局域网快传、TXT 编码整理、文档扫描 OCR、本地漫画与小说阅读、极简记账、运动打卡与
+            BioClock 健康记录。全部坚持<strong>零强制云端、纯本地持久化与原生平台体验</strong>。
           </p>
 
           <div className="hero-cta-row">
             <a href="#showcase" className="btn-primary">
-              <span>浏览全部 10 款应用</span>
+              <span>浏览全部 {PROJECTS.length} 款应用</span>
               <ArrowRight size={16} />
             </a>
             <a href="#release-matrix" className="btn-secondary">
@@ -70,20 +71,22 @@ export function HeroSpotlight({ onSelectProject }: HeroSpotlightProps) {
 
           <div className="fact-strip" aria-label="项目合集概览">
             <div className="fact-box">
-              <div className="fact-value">10</div>
+              <div className="fact-value">{PROJECTS.length}</div>
               <div className="fact-label">Flutter 开源项目</div>
             </div>
             <div className="fact-box">
-              <div className="fact-value">10 / 10</div>
+              <div className="fact-value">
+                {RELEASED_COUNT} / {PROJECTS.length}
+              </div>
               <div className="fact-label">全系列已发 GitHub Release</div>
             </div>
             <div className="fact-box">
-              <div className="fact-value">Win + APK</div>
-              <div className="fact-label">双端主力二进制交付</div>
+              <div className="fact-value">Win / APK</div>
+              <div className="fact-label">桌面与移动端原生交付</div>
             </div>
             <div className="fact-box">
               <div className="fact-value">100%</div>
-              <div className="fact-label">本地文件 / SQLite 优先</div>
+              <div className="fact-label">本地存储与隐私优先</div>
             </div>
           </div>
         </div>

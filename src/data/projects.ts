@@ -60,8 +60,8 @@ export const AUTHOR_PROFILE = {
 };
 
 export const CATEGORY_FILTERS: { id: 'all' | ProjectCategory; label: string; description: string }[] = [
-  { id: 'all', label: '全部作品', description: '全部 10 款 Flutter 跨平台本地应用' },
-  { id: 'docs', label: '文档与工具', description: 'PDF/OFD、纯文本编码、扫描矫正与局域网极速互传' },
+  { id: 'all', label: '全部作品', description: '全部 11 款 Flutter 纯本地应用' },
+  { id: 'docs', label: '文档与工具', description: 'PDF/OFD、输入法、纯文本编码、扫描矫正与局域网互传' },
   { id: 'reading', label: '阅读与创作', description: '块级笔记、本地漫画阅读器与多格式电子书卷' },
   { id: 'lifestyle', label: '生活与健康', description: '纯本地记账、运动打卡计时与生物制剂记录提醒' },
 ];
@@ -151,8 +151,69 @@ export const PROJECTS: ProjectItem[] = [
     ],
   },
   {
-    id: 'mononote',
+    id: 'bitecss-ime',
     order: 2,
+    featured: true,
+    name: 'bitecss-ime',
+    subtitle: '现代极简隐私优先 Android 中英输入法（Flutter + Kotlin）',
+    englishName: 'BiteCss IME',
+    folderName: 'android-ime-flutter',
+    repoName: 'bitecss-ime',
+    repoUrl: 'https://github.com/KongValley/bitecss-ime',
+    category: 'docs',
+    categoryLabel: '文档与工具',
+    version: 'v2.2.0',
+    releaseTag: 'v2.2.0',
+    releaseUrl: 'https://github.com/KongValley/bitecss-ime/releases/tag/v2.2.0',
+    releasePublishedAt: '2026-12-11',
+    lastUpdated: '2026-12-11',
+    tagline: '基于 Flutter 与 Kotlin 原生 InputMethodService 构建的 Android 拼音/英文输入法，支持双键盘皮肤、打字偏好记忆与端级防窃取隐私保护。',
+    summary:
+      '支持 26 键与 9 键（T9）中文整句拼音、双层冷启动词库、极简经典 / 复古像素双皮肤、智能自造词与二元上下文联想；默认拦截第三方应用监听未上屏草稿，辅以 Keystore AES-256-GCM 硬件加密与零网络权限。',
+    icon: './assets/icons/bitecss-ime.png',
+    accentColor: '#2563EB',
+    accentSoft: 'rgba(37, 99, 235, 0.12)',
+    platforms: ['android'],
+    platformNote: 'Android 移动端（原生 IME 服务 + 伴生设置管理 App）',
+    highlights: ['26/9 键整句拼音', '自造词 & 上下文联想', '极简/复古像素双皮肤', '防草稿窃取 & Keystore 加密'],
+    features: [
+      {
+        title: '26 键 & 9 键拼音整句与双层词库',
+        detail: '支持全拼整句、26/9 键简拼、前缀词浮现、显式分词与 9 键音节筛选条；冷启动加载高频 Tier-1 词库，后台 Isolate 懒加载全量 CJK 词库。',
+      },
+      {
+        title: '跨重启打字偏好记忆与二元联想（v2.2.0）',
+        detail: '记录词频与最近使用权重，连续分步选字自动学习自造词，支持二元上下文联想与常用表情记忆；伴生 App 支持统计筛选、单条删除与一键清空。',
+      },
+      {
+        title: '端级输入隐私与防窃取防护（v2.2.0）',
+        detail: '默认不上送未确认 `setComposingText` 草稿防止第三方监听；启用 `FLAG_SECURE` 防截录屏、`HIDE_OVERLAY_WINDOWS` 防悬浮窗劫持、禁用无障碍/ContentCapture 并支持自动无痕模式。',
+      },
+      {
+        title: '极简经典 / 复古像素双皮肤与伴生管理',
+        detail: '内置「极简经典」与「复古像素」（8-bit 硬边框 + `DepartureMono` 等宽字体）两套皮肤，支持浅/深色跟随系统、3 档键盘高度、空格滑动移光标及剪贴板/常用语同步。',
+      },
+    ],
+    engineeringNotes: [
+      '打字记忆与剪贴板/常用语通过 Android Keystore AES-256-GCM 硬件密钥本地加密，禁止云备份并自动过滤敏感密钥/凭据',
+      '键盘端与伴生设置 App 通过独立 `MethodChannel` 实时同步皮肤、高度、词库记忆与隐私开关',
+      '自动识别密码框与 `IME_FLAG_NO_PERSONALIZED_LEARNING` 触发无痕输入，停用学习与按键放大气泡',
+    ],
+    techStack: ['Flutter 3', 'Dart ^3.13.5', 'Kotlin InputMethodService', 'pinyin', 'Android Keystore AES-256-GCM', 'Isolate 词库引擎'],
+    localStorageModel: '零网络权限与零云备份，词频记忆与剪贴板使用 Android Keystore 硬件加密本地存储。',
+    assets: [
+      {
+        label: 'Android APK',
+        platform: 'android',
+        fileName: 'app-release.apk',
+        sizeLabel: '58.8 MB',
+        url: 'https://github.com/KongValley/bitecss-ime/releases/download/v2.2.0/app-release.apk',
+      },
+    ],
+  },
+  {
+    id: 'mononote',
+    order: 3,
     featured: true,
     name: 'MonoNote',
     subtitle: '温润纸感与轻透磨砂块级 Markdown 笔记',
@@ -221,7 +282,7 @@ export const PROJECTS: ProjectItem[] = [
   },
   {
     id: 'phone-pc-sync',
-    order: 3,
+    order: 4,
     featured: true,
     name: '快传助手',
     subtitle: '手机与电脑局域网极速互传工具',
@@ -289,7 +350,7 @@ export const PROJECTS: ProjectItem[] = [
   },
   {
     id: 'jizhang',
-    order: 4,
+    order: 5,
     name: '极简记账',
     subtitle: '纯本地个人账单、预算与资产负债管理',
     englishName: 'JiZhang Flutter',
@@ -356,7 +417,7 @@ export const PROJECTS: ProjectItem[] = [
   },
   {
     id: 'shijuan',
-    order: 5,
+    order: 6,
     featured: true,
     name: '拾卷 · ShiJuan',
     subtitle: '东方书卷美学本地多格式电子书阅读器',
@@ -425,7 +486,7 @@ export const PROJECTS: ProjectItem[] = [
   },
   {
     id: 'manhua',
-    order: 6,
+    order: 7,
     name: '漫阅 · Manhua Reader',
     subtitle: '深色低光多格式漫画阅读器',
     englishName: 'Manhua Reader',
@@ -492,7 +553,7 @@ export const PROJECTS: ProjectItem[] = [
   },
   {
     id: 'timmer',
-    order: 7,
+    order: 8,
     name: '运动打卡',
     subtitle: '跨平台倒计时、往返循环与运动激励工具',
     englishName: 'Timmer Flutter',
@@ -559,7 +620,7 @@ export const PROJECTS: ProjectItem[] = [
   },
   {
     id: 'saomiao',
-    order: 8,
+    order: 9,
     name: '扫描件工坊',
     subtitle: '纯本地跨平台文档扫描矫正、OCR 与 PDF 工具',
     englishName: 'SaoMiao Studio',
@@ -626,7 +687,7 @@ export const PROJECTS: ProjectItem[] = [
   },
   {
     id: 'txt-editor',
-    order: 9,
+    order: 10,
     featured: true,
     name: 'TXT 编辑器',
     subtitle: '双端原生编码与小说整理纯文本编辑器',
@@ -694,7 +755,7 @@ export const PROJECTS: ProjectItem[] = [
   },
   {
     id: 'bioclock',
-    order: 10,
+    order: 11,
     name: 'BioClock',
     subtitle: '纯本地生物制剂注射记录与依从性管理',
     englishName: 'BioClock Flutter',
