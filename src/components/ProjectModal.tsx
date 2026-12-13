@@ -7,7 +7,9 @@ import {
   ExternalLink,
   FolderGit2,
   HardDrive,
+  Lock,
   Monitor,
+  Puzzle,
   Smartphone,
   X,
 } from 'lucide-react';
@@ -81,6 +83,12 @@ export function ProjectModal({ project, onClose, onNavigate }: ProjectModalProps
                 <span className={`version-pill ${project.assets.length > 0 ? '' : 'source-only'}`}>
                   {project.version}
                 </span>
+                {project.isPrivateRepo && (
+                  <span className="version-pill source-only" title="该仓库当前在 GitHub 设为私有，外部访客暂不可下载">
+                    <Lock size={11} style={{ marginRight: 3 }} />
+                    私有仓库
+                  </span>
+                )}
               </h2>
               <p className="modal-sub">
                 {project.subtitle} · {project.platformNote}
@@ -147,7 +155,13 @@ export function ProjectModal({ project, onClose, onNavigate }: ProjectModalProps
               {project.assets.map((asset) => (
                 <a key={asset.fileName} href={asset.url} className="download-item">
                   <div style={{ display: 'flex', alignItems: 'center', gap: 10, minWidth: 0 }}>
-                    {asset.platform === 'windows' ? <Monitor size={17} /> : <Smartphone size={17} />}
+                    {asset.platform === 'windows' ? (
+                      <Monitor size={17} />
+                    ) : asset.platform === 'android' ? (
+                      <Smartphone size={17} />
+                    ) : (
+                      <Puzzle size={17} />
+                    )}
                     <div style={{ minWidth: 0 }}>
                       <div className="download-item-label">{asset.label}</div>
                       <div
@@ -190,7 +204,11 @@ export function ProjectModal({ project, onClose, onNavigate }: ProjectModalProps
                 >
                   <div>
                     <div className="download-item-label">GitHub Release 发行说明</div>
-                    <div className="download-item-meta">查看 {project.releaseTag} 全部产物与日志</div>
+                    <div className="download-item-meta">
+                      {project.isPrivateRepo
+                        ? `当前为私有仓库 ${project.releaseTag}（公开访问需先调整仓库可见性）`
+                        : `查看 ${project.releaseTag} 全部产物与日志`}
+                    </div>
                   </div>
                   <ExternalLink size={15} style={{ flexShrink: 0, color: 'var(--text-muted)' }} />
                 </a>
@@ -203,7 +221,7 @@ export function ProjectModal({ project, onClose, onNavigate }: ProjectModalProps
                 >
                   <div>
                     <div className="download-item-label">查看 GitHub 开源仓库</div>
-                    <div className="download-item-meta">当前提供完整 Flutter 源码与文档</div>
+                    <div className="download-item-meta">当前提供完整源码与文档</div>
                   </div>
                   <ExternalLink size={15} style={{ flexShrink: 0, color: 'var(--accent)' }} />
                 </a>

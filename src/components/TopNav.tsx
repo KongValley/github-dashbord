@@ -21,8 +21,8 @@ export function TopNav({ theme, onToggleTheme }: TopNavProps) {
             eager
           />
           <div className="brand-title-group">
-            <span className="brand-name">KongValley · Flutter 作品集</span>
-            <span className="brand-sub">{PROJECTS.length} 款纯本地开源应用 · 大鹏</span>
+            <span className="brand-name">KongValley · 开源作品集</span>
+            <span className="brand-sub">{PROJECTS.length} 款纯本地应用与 Chrome 扩展 · 大鹏</span>
           </div>
         </a>
 

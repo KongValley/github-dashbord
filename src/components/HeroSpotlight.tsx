@@ -4,7 +4,9 @@ import {
   Download,
   ExternalLink,
   Github,
+  Lock,
   Monitor,
+  Puzzle,
   Smartphone,
   Sparkles,
 } from 'lucide-react';
@@ -25,6 +27,7 @@ export function HeroSpotlight({ onSelectProject }: HeroSpotlightProps) {
 
   const primaryWinAsset = activeProject.assets.find((a) => a.platform === 'windows');
   const primaryAndroidAsset = activeProject.assets.find((a) => a.platform === 'android');
+  const primaryChromeAsset = activeProject.assets.find((a) => a.platform === 'chrome');
 
   return (
     <section id="top" className="hero">
@@ -33,19 +36,19 @@ export function HeroSpotlight({ onSelectProject }: HeroSpotlightProps) {
           <div className="eyebrow">
             <span className="eyebrow-dot" aria-hidden="true" />
             <span>
-              {AUTHOR_PROFILE.location} · @{AUTHOR_PROFILE.handle} · Flutter 3 / Dart 3.13+
+              {AUTHOR_PROFILE.location} · @{AUTHOR_PROFILE.handle} · Flutter 3 & Chrome MV3
             </span>
           </div>
 
           <h1 className="hero-title">
-            {PROJECTS.length} 款纯本地 Flutter 应用，
+            {PROJECTS.length} 款纯本地应用与扩展，
             <br />
             <span className="hero-title-accent">离线可用、轻量克制、隐私优先。</span>
           </h1>
 
           <p className="hero-desc">
-            集中展示个人近来使用 Flutter 打造并持续迭代的 {PROJECTS.length} 个核心项目——涵盖 PDF/OFD
-            标注、Android 隐私输入法、Markdown 块笔记、局域网快传、TXT 编码整理、文档扫描 OCR、本地漫画与小说阅读、极简记账、运动打卡与
+            集中展示个人近来基于 Flutter 与 Chrome Manifest V3 打造并持续迭代的 {PROJECTS.length} 个核心项目——涵盖 PDF/OFD
+            标注、网页截图录屏、极简新标签页、智能分流代理、Android 隐私输入法、Markdown 块笔记、局域网快传、TXT 编码整理、文档扫描 OCR、本地漫画与小说阅读、记账、运动打卡与
             BioClock 健康记录。全部坚持<strong>零强制云端、纯本地持久化与原生平台体验</strong>。
           </p>
 
@@ -72,7 +75,7 @@ export function HeroSpotlight({ onSelectProject }: HeroSpotlightProps) {
           <div className="fact-strip" aria-label="项目合集概览">
             <div className="fact-box">
               <div className="fact-value">{PROJECTS.length}</div>
-              <div className="fact-label">Flutter 开源项目</div>
+              <div className="fact-label">开源应用与扩展</div>
             </div>
             <div className="fact-box">
               <div className="fact-value">
@@ -81,8 +84,8 @@ export function HeroSpotlight({ onSelectProject }: HeroSpotlightProps) {
               <div className="fact-label">全系列已发 GitHub Release</div>
             </div>
             <div className="fact-box">
-              <div className="fact-value">Win / APK</div>
-              <div className="fact-label">桌面与移动端原生交付</div>
+              <div className="fact-value">跨端 · MV3</div>
+              <div className="fact-label">桌面 · 移动 · Chrome 扩展</div>
             </div>
             <div className="fact-box">
               <div className="fact-value">100%</div>
@@ -130,6 +133,12 @@ export function HeroSpotlight({ onSelectProject }: HeroSpotlightProps) {
                 <div className="spotlight-title-row">
                   <h2 className="spotlight-name">{activeProject.name}</h2>
                   <span className="version-pill">{activeProject.version}</span>
+                  {activeProject.isPrivateRepo && (
+                    <span className="version-pill source-only" title="该仓库当前在 GitHub 设为私有，外部访客暂不可下载">
+                      <Lock size={11} style={{ marginRight: 3 }} />
+                      私有仓库
+                    </span>
+                  )}
                 </div>
                 <div className="spotlight-sub">{activeProject.subtitle}</div>
               </div>
@@ -152,6 +161,7 @@ export function HeroSpotlight({ onSelectProject }: HeroSpotlightProps) {
                   <span key={plat} className="platform-tag">
                     {plat === 'windows' && <Monitor size={12} />}
                     {plat === 'android' && <Smartphone size={12} />}
+                    {plat === 'chrome' && <Puzzle size={12} />}
                     {PLATFORM_LABELS[plat]}
                   </span>
                 ))}
@@ -179,6 +189,12 @@ export function HeroSpotlight({ onSelectProject }: HeroSpotlightProps) {
                   <a href={primaryAndroidAsset.url} className="btn-card-ghost" title={primaryAndroidAsset.fileName}>
                     <Download size={13} />
                     <span>APK</span>
+                  </a>
+                )}
+                {primaryChromeAsset && (
+                  <a href={primaryChromeAsset.url} className="btn-card-ghost" title={primaryChromeAsset.fileName}>
+                    <Download size={13} />
+                    <span>ZIP</span>
                   </a>
                 )}
                 <button

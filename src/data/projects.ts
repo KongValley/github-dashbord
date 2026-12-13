@@ -1,10 +1,10 @@
-export type ProjectCategory = 'docs' | 'reading' | 'lifestyle';
+export type ProjectCategory = 'docs' | 'extension' | 'reading' | 'lifestyle';
 
-export type PlatformId = 'windows' | 'android' | 'web' | 'macos' | 'ios';
+export type PlatformId = 'windows' | 'android' | 'chrome' | 'web' | 'macos' | 'ios';
 
 export interface ReleaseAsset {
   label: string;
-  platform: 'windows' | 'android';
+  platform: 'windows' | 'android' | 'chrome';
   fileName: string;
   sizeLabel: string;
   url: string;
@@ -19,6 +19,7 @@ export interface ProjectItem {
   folderName: string;
   repoName: string;
   repoUrl: string;
+  isPrivateRepo?: boolean;
   liveDemoUrl?: string;
   category: ProjectCategory;
   categoryLabel: string;
@@ -60,8 +61,9 @@ export const AUTHOR_PROFILE = {
 };
 
 export const CATEGORY_FILTERS: { id: 'all' | ProjectCategory; label: string; description: string }[] = [
-  { id: 'all', label: '全部作品', description: '全部 11 款 Flutter 纯本地应用' },
+  { id: 'all', label: '全部作品', description: '全部 14 款纯本地应用与 Chrome 扩展' },
   { id: 'docs', label: '文档与工具', description: 'PDF/OFD、输入法、纯文本编码、扫描矫正与局域网互传' },
+  { id: 'extension', label: '浏览器扩展', description: 'Chrome Manifest V3 截图录屏、极简新标签页与智能分流代理管家' },
   { id: 'reading', label: '阅读与创作', description: '块级笔记、本地漫画阅读器与多格式电子书卷' },
   { id: 'lifestyle', label: '生活与健康', description: '纯本地记账、运动打卡计时与生物制剂记录提醒' },
 ];
@@ -69,6 +71,7 @@ export const CATEGORY_FILTERS: { id: 'all' | ProjectCategory; label: string; des
 export const PLATFORM_LABELS: Record<PlatformId, string> = {
   windows: 'Windows',
   android: 'Android',
+  chrome: 'Chrome 扩展',
   web: 'Web 在线',
   macos: 'macOS',
   ios: 'iOS',
@@ -151,8 +154,192 @@ export const PROJECTS: ProjectItem[] = [
     ],
   },
   {
-    id: 'bitecss-ime',
+    id: 'snapcast',
     order: 2,
+    featured: true,
+    name: 'SnapCast',
+    subtitle: '现代化 Chrome Manifest V3 截图与录屏工作室',
+    englishName: 'SnapCast MV3',
+    folderName: 'chorme-Screenshot',
+    repoName: 'chrome-screenshot',
+    repoUrl: 'https://github.com/KongValley/chrome-screenshot',
+    isPrivateRepo: true,
+    category: 'extension',
+    categoryLabel: '浏览器扩展',
+    version: 'v1.0.3',
+    releaseTag: 'v1.0.3',
+    releaseUrl: 'https://github.com/KongValley/chrome-screenshot/releases/tag/v1.0.3',
+    releasePublishedAt: '2026-12-13',
+    lastUpdated: '2026-12-13',
+    tagline: '内置可视化标注工作室与多路音画录制导出器的 Chrome 扩展，全流程本地完成处理与导出。',
+    summary:
+      '基于 Chrome Manifest V3、React 19 与 Tailwind CSS 4 构建的一站式网页截图与录屏工具。支持可视区、区域框选及全页滚动拼接截图，截后即入 Studio 标注画板，并支持标签页/窗口/屏幕与摄像头、系统/麦克风双音频录制及 MP4/WebM/GIF 导出。',
+    icon: './assets/icons/snapcast.png',
+    accentColor: '#5B5CEB',
+    accentSoft: 'rgba(91, 92, 235, 0.12)',
+    platforms: ['chrome'],
+    platformNote: 'Chrome / Chromium Manifest V3 扩展 · 离线 ZIP 解压加载',
+    highlights: ['全页滚动 & 区域截图', '可视化矢量标注工作室', 'MP4 / WebM / GIF 录制', '快捷键 & 本地零上传'],
+    features: [
+      {
+        title: '三模式网页截图与快捷触发',
+        detail: '支持当前可视区截取（Alt+Shift+V）、任意选区截取（Alt+Shift+S）及全页自动滚动拼接截取（Alt+Shift+F），触发干脆顺滑。',
+      },
+      {
+        title: '截后即时可视化标注 Studio',
+        detail: '截图完成后直接进入全功能 Studio 画板，提供选框图形、自由画笔、马赛克遮罩与文字批注工具，支持一键复制剪贴板或保存图像。',
+      },
+      {
+        title: '多源音画录制与多格式编码导出',
+        detail: '支持标签页、桌面窗口与屏幕录制，可叠加摄像头画中画与系统/麦克风音频混合；内置 gifenc 本地 GIF 编码，支持 MP4、WebM 与 GIF 导出。',
+      },
+      {
+        title: '明暗主题适配与纯本地编解码',
+        detail: '内置清爽浅色与护眼深色双主题；所有图片拼接、打码标注与媒体封装均在本地扩展环境运行，无云端账号与上传依赖。',
+      },
+    ],
+    engineeringNotes: [
+      '通过固定 manifest 公钥锁定扩展 ID（mjkebgbihpgceohhjgmfcfeomhkfjded），确保本地打包与升级存储结构一致',
+      '基于 Chrome MV3 Offscreen Document、MediaRecorder 与 gifenc 管道完成高帧率媒体采集与转码',
+      '注：KongValley/chrome-screenshot 当前在 GitHub 为私有仓库，仅授权账号可拉取源码或公开资产',
+    ],
+    techStack: ['Chrome MV3', 'React 19', 'TypeScript 5.7', 'Vite 6.2', 'Tailwind CSS 4', 'gifenc', 'lucide-react'],
+    localStorageModel: '截图与录制视频全程在本地扩展沙盒内编解码并由用户保存，用户设置存放于本地扩展存储。',
+    assets: [
+      {
+        label: 'Chrome 扩展 ZIP',
+        platform: 'chrome',
+        fileName: 'SnapCast-v1.0.3.zip',
+        sizeLabel: '128 KB',
+        url: 'https://github.com/KongValley/chrome-screenshot/releases/download/v1.0.3/SnapCast-v1.0.3.zip',
+      },
+    ],
+  },
+  {
+    id: 'lumen-tab',
+    order: 3,
+    featured: true,
+    name: 'Lumen Tab',
+    subtitle: '纯净克制的现代化 Chrome 新标签页扩展',
+    englishName: 'Lumen Tab',
+    folderName: 'chrome-new-tab',
+    repoName: 'chrome-new-tab',
+    repoUrl: 'https://github.com/KongValley/chrome-new-tab',
+    category: 'extension',
+    categoryLabel: '浏览器扩展',
+    version: 'v1.4.2',
+    releaseTag: 'v1.4.2',
+    releaseUrl: 'https://github.com/KongValley/chrome-new-tab/releases/tag/v1.4.2',
+    releasePublishedAt: '2026-12-13',
+    lastUpdated: '2026-12-13',
+    tagline: '零广告追踪的新标签页仪表盘，集合中文时段时钟、多引擎搜索、精选壁纸、实时天气、待办便签与番茄钟。',
+    summary:
+      '基于 Manifest V3 与 React 19 构建的高质感浏览器起始页。集成 24/12 小时与中文时段动态时钟、多引擎切换搜索与联想建议、自定义捷径导航、12 套精选渐变/16 套纯色/Bing 及本地壁纸，以及多源天气、待办便签、番茄钟与 JSON 备份恢复。',
+    icon: './assets/icons/lumen-tab.png',
+    accentColor: '#4F46E5',
+    accentSoft: 'rgba(79, 70, 229, 0.12)',
+    platforms: ['chrome'],
+    platformNote: 'Chrome / Chromium Manifest V3 新标签页 · 支持 chrome.storage.sync',
+    highlights: ['多引擎聚合搜索', '12 渐变 & Bing 壁纸', '多源实时天气', '番茄钟 & JSON 备份'],
+    features: [
+      {
+        title: '中文时段时钟与多引擎搜索联想',
+        detail: '支持 24/12 小时制切换与中文晨昏时段展示；提供主流搜索引擎自由切换、快捷指令及带降级兜底策略的实时搜索建议联想。',
+      },
+      {
+        title: '捷径网格管理与丰富视觉背景',
+        detail: '内置轻量网站捷径卡片管理；提供 12 款精选渐变、16 款纯色背景、每日 Bing 壁纸及本地自定义图片上传，自动适配透明玻璃对比度。',
+      },
+      {
+        title: '天气卡片、灵感便签与番茄专注钟',
+        detail: '整合多源实时天气查询回退机制，同步配备日常 Todo 待办清单、即时记录便签与番茄工作法计时器，兼顾效率与克制感。',
+      },
+      {
+        title: '零追踪隐私保护与跨端配置备份',
+        detail: '不植入任何埋点与广告脚本；依赖 chrome.storage.sync 自动同步偏好设置，并支持导出与导入完整 JSON 配置快照。',
+      },
+    ],
+    engineeringNotes: [
+      '利用固定 manifest 公钥锁定扩展 ID（ibmdmlkgclilebkfbnmadphcalekimmn），保障多设备 sync 数据结构兼容',
+      '基于 React 19.1 + Vite 6.3 + Tailwind CSS 4.1 精细摇树构建，完整安装包仅 135 KB 毫秒启动',
+      '搜索建议与天气数据源均设计多通道降级逻辑，弱网或离线状态下仍可立即渲染本地起始页',
+    ],
+    techStack: ['Chrome MV3', 'React 19.1', 'TypeScript 5.8', 'Vite 6.3', 'Tailwind CSS 4.1', 'chrome.storage.sync', 'lucide-react'],
+    localStorageModel: '捷径列表、便签待办与主题配置保存于 Chrome 本地及 sync 存储，支持离线 JSON 备份与恢复。',
+    assets: [
+      {
+        label: 'Chrome 扩展 ZIP',
+        platform: 'chrome',
+        fileName: 'lumen-tab-v1.4.2.zip',
+        sizeLabel: '135 KB',
+        url: 'https://github.com/KongValley/chrome-new-tab/releases/download/v1.4.2/lumen-tab-v1.4.2.zip',
+      },
+    ],
+  },
+  {
+    id: 'proxypilot',
+    order: 4,
+    featured: true,
+    name: 'ProxyPilot · 代理管家',
+    subtitle: '高颜值现代 Chrome 智能分流代理管理扩展',
+    englishName: 'ProxyPilot',
+    folderName: 'chrome-proxy-tool',
+    repoName: 'chrome-proxy-tool',
+    repoUrl: 'https://github.com/KongValley/chrome-proxy-tool',
+    category: 'extension',
+    categoryLabel: '浏览器扩展',
+    version: 'v1.0.1',
+    releaseTag: 'v1.0.1',
+    releaseUrl: 'https://github.com/KongValley/chrome-proxy-tool/releases/tag/v1.0.1',
+    releasePublishedAt: '2026-12-13',
+    lastUpdated: '2026-12-13',
+    tagline: '基于 Manifest V3 与 PAC 规则引擎的 Chrome 代理切换扩展，支持 4 种模式、当前域名一键分流与 AutoProxy 导入诊断。',
+    summary:
+      '为日常浏览与研发调试设计的现代轻量级代理扩展。提供直接连接、智能分流、全局代理、系统代理四种工作模式，弹窗与右键菜单可一键将当前域名加入代理或直连列表，支持 HTTP/HTTPS/SOCKS5/SOCKS4 多节点管理、AutoProxy 规则导入及 PAC 脚本预览诊断。',
+    icon: './assets/icons/proxypilot.png',
+    accentColor: '#0EA5E9',
+    accentSoft: 'rgba(14, 165, 233, 0.12)',
+    platforms: ['chrome'],
+    platformNote: 'Chrome / Chromium Manifest V3 扩展（chrome.proxy API）',
+    highlights: ['4 种运行模式快切', '当前域名一键分流', 'AutoProxy ||/@@|| 导入', 'PAC 脚本预览诊断'],
+    features: [
+      {
+        title: '四种工作模式实时切换',
+        detail: '内置「直接连接」「智能分流」「全局代理」「系统代理」四档核心模式，打开弹窗即可洞察当前标签页匹配状态并一键切换策略。',
+      },
+      {
+        title: '当前标签页域名一键放行/分流',
+        detail: '自动识别当前活动标签页的 Host 与主域名，支持一键添加或移除分流规则，并配备浏览器右键上下文菜单快捷加入规则列表。',
+      },
+      {
+        title: '多协议代理节点与认证回调',
+        detail: '支持添加并切换多组 HTTP、HTTPS、SOCKS5 及 SOCKS4 代理服务器配置，集成 `webRequestAuthProvider` 自动应答带鉴权的代理节点。',
+      },
+      {
+        title: 'AutoProxy 规则解析与 PAC 诊断',
+        detail: '支持导入常规 AutoProxy `||`（走代理）与 `@@||`（直连例外）规则清单，并提供生成后的实时 PAC 代码预览及域名匹配诊断。',
+      },
+    ],
+    engineeringNotes: [
+      '零运行时三方框架依赖，纯原生 ESM 与 Chrome proxy / tabs / storage / contextMenus API 构建',
+      '通过 manifest 固定公钥锁定扩展 ID，代理规则调整后秒级重编 PAC 并下发生效',
+      '仓库内置 Playwright Core 端到端测试与 Sharp 图标自动化管线',
+    ],
+    techStack: ['Chrome MV3', 'Vanilla JS (ESM)', 'chrome.proxy / PAC', 'webRequestAuthProvider', 'Playwright Core', 'Sharp'],
+    localStorageModel: '代理服务器配置、分流名单与 AutoProxy 规则均保存在浏览器本地 `chrome.storage`，无外部服务器。',
+    assets: [
+      {
+        label: 'Chrome 扩展 ZIP',
+        platform: 'chrome',
+        fileName: 'ProxyPilot-1.0.1.zip',
+        sizeLabel: '129 KB',
+        url: 'https://github.com/KongValley/chrome-proxy-tool/releases/download/v1.0.1/ProxyPilot-1.0.1.zip',
+      },
+    ],
+  },
+  {
+    id: 'bitecss-ime',
+    order: 5,
     featured: true,
     name: 'bitecss-ime',
     subtitle: '现代极简隐私优先 Android 中英输入法（Flutter + Kotlin）',
@@ -162,41 +349,41 @@ export const PROJECTS: ProjectItem[] = [
     repoUrl: 'https://github.com/KongValley/bitecss-ime',
     category: 'docs',
     categoryLabel: '文档与工具',
-    version: 'v2.2.0',
-    releaseTag: 'v2.2.0',
-    releaseUrl: 'https://github.com/KongValley/bitecss-ime/releases/tag/v2.2.0',
-    releasePublishedAt: '2026-12-11',
-    lastUpdated: '2026-12-11',
-    tagline: '基于 Flutter 与 Kotlin 原生 InputMethodService 构建的 Android 拼音/英文输入法，支持双键盘皮肤、打字偏好记忆与端级防窃取隐私保护。',
+    version: 'v2.3.0',
+    releaseTag: 'v2.3.0',
+    releaseUrl: 'https://github.com/KongValley/bitecss-ime/releases/tag/v2.3.0',
+    releasePublishedAt: '2026-12-12',
+    lastUpdated: '2026-12-12',
+    tagline: '基于 Flutter 与 Kotlin 原生 InputMethodService 构建的 Android 拼音/英文输入法，支持单手模式、22,674 条离线词频与端级防窃取隐私保护。',
     summary:
-      '支持 26 键与 9 键（T9）中文整句拼音、双层冷启动词库、极简经典 / 复古像素双皮肤、智能自造词与二元上下文联想；默认拦截第三方应用监听未上屏草稿，辅以 Keystore AES-256-GCM 硬件加密与零网络权限。',
+      'v2.3.0 带来左/右手单手模式、独立数字行、26 键首排上滑输数字与长按候选词删除记忆；内置 22,674 条离线词频并支持全简混输、平翘舌模糊音与纠错，融合极简经典/复古像素双皮肤与 Keystore AES-256-GCM 硬件加密及零网络权限。',
     icon: './assets/icons/bitecss-ime.png',
     accentColor: '#2563EB',
     accentSoft: 'rgba(37, 99, 235, 0.12)',
     platforms: ['android'],
     platformNote: 'Android 移动端（原生 IME 服务 + 伴生设置管理 App）',
-    highlights: ['26/9 键整句拼音', '自造词 & 上下文联想', '极简/复古像素双皮肤', '防草稿窃取 & Keystore 加密'],
+    highlights: ['单手模式 & 独立数字行', '22,674 条词库 & 模糊音纠错', '极简/复古像素双皮肤', '防草稿窃取 & Keystore 加密'],
     features: [
       {
-        title: '26 键 & 9 键拼音整句与双层词库',
-        detail: '支持全拼整句、26/9 键简拼、前缀词浮现、显式分词与 9 键音节筛选条；冷启动加载高频 Tier-1 词库，后台 Isolate 懒加载全量 CJK 词库。',
+        title: '26/9 键全简混输与 22,674 条离线词库（v2.3.0）',
+        detail: '支持全拼整句、全简混输、平翘舌模糊音与拼音纠错；内置 22,674 条精选离线词频库，冷启动加载高频 Tier-1 词库，后台 Isolate 懒加载全量 CJK 词条。',
       },
       {
-        title: '跨重启打字偏好记忆与二元联想（v2.2.0）',
-        detail: '记录词频与最近使用权重，连续分步选字自动学习自造词，支持二元上下文联想与常用表情记忆；伴生 App 支持统计筛选、单条删除与一键清空。',
+        title: '单手模式、独立数字行与个人记忆清理（v2.3.0）',
+        detail: '新增左/右手单手模式、独立数字行开关以及 26 键首排上滑快输数字手势；支持长按候选词直接删除个人打字记忆，并持续优化自造词与二元上下文联想。',
       },
       {
-        title: '端级输入隐私与防窃取防护（v2.2.0）',
-        detail: '默认不上送未确认 `setComposingText` 草稿防止第三方监听；启用 `FLAG_SECURE` 防截录屏、`HIDE_OVERLAY_WINDOWS` 防悬浮窗劫持、禁用无障碍/ContentCapture 并支持自动无痕模式。',
+        title: '端级防窃取与 24h 剪贴板自动清理（v2.2.0–v2.3.0）',
+        detail: '默认不上送未确认 `setComposingText` 草稿，配合 `FLAG_SECURE`、`HIDE_OVERLAY_WINDOWS` 防劫持、自动密码无痕输入及可选 24 小时自动清理未置顶剪贴板记录。',
       },
       {
         title: '极简经典 / 复古像素双皮肤与伴生管理',
-        detail: '内置「极简经典」与「复古像素」（8-bit 硬边框 + `DepartureMono` 等宽字体）两套皮肤，支持浅/深色跟随系统、3 档键盘高度、空格滑动移光标及剪贴板/常用语同步。',
+        detail: '内置「极简经典」与「复古像素」（8-bit 硬边框 + `DepartureMono` 等宽字体）两套皮肤，支持浅/深色跟随系统、3 档键盘高度、空格滑动移光标及统计排查。',
       },
     ],
     engineeringNotes: [
-      '打字记忆与剪贴板/常用语通过 Android Keystore AES-256-GCM 硬件密钥本地加密，禁止云备份并自动过滤敏感密钥/凭据',
-      '键盘端与伴生设置 App 通过独立 `MethodChannel` 实时同步皮肤、高度、词库记忆与隐私开关',
+      '打字记忆与剪贴板/常用语通过 Android Keystore AES-256-GCM 硬件密钥本地加密，禁止云备份并支持 24h 自动清理未置顶条目',
+      '键盘端与伴生设置 App 通过独立 `MethodChannel` 实时同步单手布局、数字行、词库记忆与隐私开关',
       '自动识别密码框与 `IME_FLAG_NO_PERSONALIZED_LEARNING` 触发无痕输入，停用学习与按键放大气泡',
     ],
     techStack: ['Flutter 3', 'Dart ^3.13.5', 'Kotlin InputMethodService', 'pinyin', 'Android Keystore AES-256-GCM', 'Isolate 词库引擎'],
@@ -206,14 +393,14 @@ export const PROJECTS: ProjectItem[] = [
         label: 'Android APK',
         platform: 'android',
         fileName: 'app-release.apk',
-        sizeLabel: '58.8 MB',
-        url: 'https://github.com/KongValley/bitecss-ime/releases/download/v2.2.0/app-release.apk',
+        sizeLabel: '59.6 MB',
+        url: 'https://github.com/KongValley/bitecss-ime/releases/download/v2.3.0/app-release.apk',
       },
     ],
   },
   {
     id: 'mononote',
-    order: 3,
+    order: 6,
     featured: true,
     name: 'MonoNote',
     subtitle: '温润纸感与轻透磨砂块级 Markdown 笔记',
@@ -282,8 +469,7 @@ export const PROJECTS: ProjectItem[] = [
   },
   {
     id: 'phone-pc-sync',
-    order: 4,
-    featured: true,
+    order: 7,
     name: '快传助手',
     subtitle: '手机与电脑局域网极速互传工具',
     englishName: 'Phone-PC Sync Flutter',
@@ -350,7 +536,7 @@ export const PROJECTS: ProjectItem[] = [
   },
   {
     id: 'jizhang',
-    order: 5,
+    order: 8,
     name: '极简记账',
     subtitle: '纯本地个人账单、预算与资产负债管理',
     englishName: 'JiZhang Flutter',
@@ -417,8 +603,7 @@ export const PROJECTS: ProjectItem[] = [
   },
   {
     id: 'shijuan',
-    order: 6,
-    featured: true,
+    order: 9,
     name: '拾卷 · ShiJuan',
     subtitle: '东方书卷美学本地多格式电子书阅读器',
     englishName: 'ShiJuan Reader',
@@ -486,7 +671,7 @@ export const PROJECTS: ProjectItem[] = [
   },
   {
     id: 'manhua',
-    order: 7,
+    order: 10,
     name: '漫阅 · Manhua Reader',
     subtitle: '深色低光多格式漫画阅读器',
     englishName: 'Manhua Reader',
@@ -553,7 +738,7 @@ export const PROJECTS: ProjectItem[] = [
   },
   {
     id: 'timmer',
-    order: 8,
+    order: 11,
     name: '运动打卡',
     subtitle: '跨平台倒计时、往返循环与运动激励工具',
     englishName: 'Timmer Flutter',
@@ -620,7 +805,7 @@ export const PROJECTS: ProjectItem[] = [
   },
   {
     id: 'saomiao',
-    order: 9,
+    order: 12,
     name: '扫描件工坊',
     subtitle: '纯本地跨平台文档扫描矫正、OCR 与 PDF 工具',
     englishName: 'SaoMiao Studio',
@@ -687,8 +872,7 @@ export const PROJECTS: ProjectItem[] = [
   },
   {
     id: 'txt-editor',
-    order: 10,
-    featured: true,
+    order: 13,
     name: 'TXT 编辑器',
     subtitle: '双端原生编码与小说整理纯文本编辑器',
     englishName: 'TXT Editor Flutter',
@@ -755,7 +939,7 @@ export const PROJECTS: ProjectItem[] = [
   },
   {
     id: 'bioclock',
-    order: 11,
+    order: 14,
     name: 'BioClock',
     subtitle: '纯本地生物制剂注射记录与依从性管理',
     englishName: 'BioClock Flutter',

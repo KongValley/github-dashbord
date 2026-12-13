@@ -1,4 +1,4 @@
-import { Download, ExternalLink, FolderGit2 } from 'lucide-react';
+import { Download, ExternalLink, FolderGit2, Lock } from 'lucide-react';
 import { PLATFORM_LABELS, type ProjectItem } from '../data/projects';
 import { LazyImage } from './LazyImage';
 
@@ -25,6 +25,7 @@ export function ComparisonMatrix({ projects, onOpenDetail }: ComparisonMatrixPro
           {projects.map((project) => {
             const winAsset = project.assets.find((a) => a.platform === 'windows');
             const apkAsset = project.assets.find((a) => a.platform === 'android');
+            const chromeAsset = project.assets.find((a) => a.platform === 'chrome');
 
             return (
               <tr key={project.id}>
@@ -68,11 +69,22 @@ export function ComparisonMatrix({ projects, onOpenDetail }: ComparisonMatrixPro
                 </td>
                 <td>{project.categoryLabel}</td>
                 <td>
-                  <span
-                    className={`version-pill ${project.assets.length > 0 ? '' : 'source-only'}`}
-                  >
-                    {project.version}
-                  </span>
+                  <div style={{ display: 'inline-flex', alignItems: 'center', gap: 5, flexWrap: 'wrap' }}>
+                    <span
+                      className={`version-pill ${project.assets.length > 0 ? '' : 'source-only'}`}
+                    >
+                      {project.version}
+                    </span>
+                    {project.isPrivateRepo && (
+                      <span
+                        className="version-pill source-only"
+                        title="该仓库当前在 GitHub 设为私有"
+                      >
+                        <Lock size={10} style={{ marginRight: 3 }} />
+                        私有
+                      </span>
+                    )}
+                  </div>
                 </td>
                 <td>
                   <div className="platform-tags">
@@ -106,6 +118,16 @@ export function ComparisonMatrix({ projects, onOpenDetail }: ComparisonMatrixPro
                       >
                         <Download size={12} />
                         <span>APK ({apkAsset.sizeLabel})</span>
+                      </a>
+                    )}
+                    {chromeAsset && (
+                      <a
+                        href={chromeAsset.url}
+                        className="dl-pill"
+                        title={`${chromeAsset.fileName} (${chromeAsset.sizeLabel})`}
+                      >
+                        <Download size={12} />
+                        <span>Chrome ({chromeAsset.sizeLabel})</span>
                       </a>
                     )}
                     {project.liveDemoUrl && (

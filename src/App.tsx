@@ -30,6 +30,7 @@ const PLATFORM_FILTER_OPTIONS: { id: 'all' | PlatformId; label: string }[] = [
   { id: 'all', label: '全部平台' },
   { id: 'windows', label: 'Windows' },
   { id: 'android', label: 'Android' },
+  { id: 'chrome', label: 'Chrome 扩展' },
   { id: 'web', label: 'Web 在线体验' },
 ];
 
@@ -75,6 +76,7 @@ export function App() {
     const counts: Record<'all' | ProjectCategory, number> = {
       all: PROJECTS.length,
       docs: 0,
+      extension: 0,
       reading: 0,
       lifestyle: 0,
     };

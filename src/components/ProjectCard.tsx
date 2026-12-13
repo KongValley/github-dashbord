@@ -4,7 +4,9 @@ import {
   ExternalLink,
   FolderGit2,
   Globe,
+  Lock,
   Monitor,
+  Puzzle,
   Smartphone,
 } from 'lucide-react';
 import { PLATFORM_LABELS, type ProjectItem } from '../data/projects';
@@ -19,6 +21,7 @@ export function ProjectCard({ project, onOpenDetail }: ProjectCardProps) {
   const hasReleases = project.assets.length > 0;
   const winAsset = project.assets.find((a) => a.platform === 'windows');
   const apkAsset = project.assets.find((a) => a.platform === 'android');
+  const chromeAsset = project.assets.find((a) => a.platform === 'chrome');
 
   return (
     <article className="project-card">
@@ -37,6 +40,15 @@ export function ProjectCard({ project, onOpenDetail }: ProjectCardProps) {
               <span className={`version-pill ${hasReleases ? '' : 'source-only'}`}>
                 {project.version}
               </span>
+              {project.isPrivateRepo && (
+                <span
+                  className="version-pill source-only"
+                  title="该仓库当前在 GitHub 设为私有，外部访客暂不可访问下载"
+                >
+                  <Lock size={11} style={{ marginRight: 3 }} />
+                  私有仓库
+                </span>
+              )}
             </h3>
             <p className="card-subtitle">{project.subtitle}</p>
           </div>
@@ -66,6 +78,7 @@ export function ProjectCard({ project, onOpenDetail }: ProjectCardProps) {
             <span key={plat} className="platform-tag">
               {plat === 'windows' && <Monitor size={12} />}
               {plat === 'android' && <Smartphone size={12} />}
+              {plat === 'chrome' && <Puzzle size={12} />}
               {plat === 'web' && <Globe size={12} />}
               {PLATFORM_LABELS[plat]}
             </span>
@@ -105,6 +118,17 @@ export function ProjectCard({ project, onOpenDetail }: ProjectCardProps) {
             >
               <Download size={13} />
               <span>APK</span>
+            </a>
+          )}
+
+          {chromeAsset && (
+            <a
+              href={chromeAsset.url}
+              className="btn-card-ghost"
+              title={`下载 ${chromeAsset.fileName} (${chromeAsset.sizeLabel})`}
+            >
+              <Download size={13} />
+              <span>ZIP</span>
             </a>
           )}
 
