@@ -1,0 +1,36 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" width="256" height="256" role="img" aria-labelledby="title">
+  <title id="title">运动打卡 Logo</title>
+  <defs>
+    <linearGradient id="timmer-bg" x1="16" y1="8" x2="240" y2="248" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#0B5CF0"/>
+      <stop offset="100%" stop-color="#033FB8"/>
+    </linearGradient>
+    <linearGradient id="timmer-cyan" x1="42" y1="180" x2="210" y2="70" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#00C4FF"/>
+      <stop offset="100%" stop-color="#2AF8FF"/>
+    </linearGradient>
+  </defs>
+  <rect x="0" y="0" width="256" height="256" rx="58" fill="url(#timmer-bg)"/>
+  <path d="M 38 175 C 32 195 54 214 106 218 C 148 221 196 214 218 202 C 174 210 108 209 68 197 C 50 191 42 183 38 175 Z" fill="url(#timmer-cyan)"/>
+  <path d="M 52 152 C 42 162 40 175 49 183 C 46 171 54 159 68 148 Z" fill="url(#timmer-cyan)" opacity="0.85"/>
+  <path d="M 88 94 L 66 94 L 54 118" fill="none" stroke="#FFFFFF" stroke-width="14" stroke-linecap="round" stroke-linejoin="round"/>
+  <circle cx="53" cy="122" r="9" fill="#FFFFFF"/>
+  <path d="M 168 118 L 190 120 L 201 97" fill="none" stroke="#FFFFFF" stroke-width="14" stroke-linecap="round" stroke-linejoin="round"/>
+  <circle cx="202" cy="93" r="9.5" fill="#FFFFFF"/>
+  <path d="M 103 158 L 89 178 L 62 183" fill="none" stroke="#FFFFFF" stroke-width="15" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M 149 156 L 171 174 L 164 198 H 184" fill="none" stroke="#FFFFFF" stroke-width="15" stroke-linecap="round" stroke-linejoin="round"/>
+  <rect x="111" y="34" width="38" height="13" rx="6" fill="#FFFFFF"/>
+  <rect x="123" y="44" width="14" height="14" fill="#FFFFFF"/>
+  <g transform="rotate(42 178 66)">
+    <rect x="171" y="42" width="14" height="12" rx="4" fill="#FFFFFF"/>
+    <rect x="174" y="52" width="8" height="11" fill="#FFFFFF"/>
+  </g>
+  <circle cx="130" cy="114" r="54" fill="#064AD2" stroke="#FFFFFF" stroke-width="17"/>
+  <g fill="#FFFFFF">
+    <rect x="127" y="71" width="6" height="11" rx="3"/>
+    <rect x="127" y="146" width="6" height="11" rx="3"/>
+    <rect x="87" y="111" width="11" height="6" rx="3"/>
+    <rect x="162" y="111" width="11" height="6" rx="3"/>
+  </g>
+  <path d="M 103 114 L 122 133 L 169 75" fill="none" stroke="url(#timmer-cyan)" stroke-width="12.5" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>

@@ -1,0 +1,37 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" width="128" height="128" fill="none" role="img" aria-labelledby="title">
+  <title id="title">Lumen Tab Logo</title>
+  <defs>
+    <linearGradient id="lumen-bg" x1="8" y1="4" x2="120" y2="124" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#4F46E5" />
+      <stop offset="50%" stop-color="#6366F1" />
+      <stop offset="100%" stop-color="#0EA5E9" />
+    </linearGradient>
+    <radialGradient id="lumen-sheen" cx="0" cy="0" r="1" gradientUnits="userSpaceOnUse" gradientTransform="translate(30 20) rotate(48) scale(104)">
+      <stop offset="0%" stop-color="#FFFFFF" stop-opacity="0.34" />
+      <stop offset="55%" stop-color="#FFFFFF" stop-opacity="0.06" />
+      <stop offset="100%" stop-color="#FFFFFF" stop-opacity="0" />
+    </radialGradient>
+    <radialGradient id="lumen-halo" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#FFFFFF" stop-opacity="0.38" />
+      <stop offset="60%" stop-color="#E0F2FE" stop-opacity="0.12" />
+      <stop offset="100%" stop-color="#E0F2FE" stop-opacity="0" />
+    </radialGradient>
+    <linearGradient id="lumen-spark" x1="64" y1="22" x2="64" y2="106" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#FFFFFF" />
+      <stop offset="100%" stop-color="#E0F2FE" />
+    </linearGradient>
+  </defs>
+  <rect x="0" y="0" width="128" height="128" rx="30" fill="url(#lumen-bg)" />
+  <rect x="0" y="0" width="128" height="128" rx="30" fill="url(#lumen-sheen)" />
+  <rect x="1.5" y="1.5" width="125" height="125" rx="28.5" stroke="#FFFFFF" stroke-opacity="0.22" stroke-width="3" />
+  <circle cx="64" cy="64" r="40" fill="url(#lumen-halo)" />
+  <path
+    d="M64 23C68.4 45.9 82.1 59.6 105 64C82.1 68.4 68.4 82.1 64 105C59.6 82.1 45.9 68.4 23 64C45.9 59.6 59.6 45.9 64 23Z"
+    fill="url(#lumen-spark)"
+  />
+  <path
+    d="M95.5 23C97 29.1 99.9 32 106 33.5C99.9 35 97 37.9 95.5 44C94 37.9 91.1 35 85 33.5C91.1 32 94 29.1 95.5 23Z"
+    fill="#FFFFFF"
+    fill-opacity="0.92"
+  />
+</svg>

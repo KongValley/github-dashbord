@@ -1,0 +1,39 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" width="256" height="256" role="img" aria-labelledby="title">
+  <title id="title">MonoNote Logo</title>
+  <defs>
+    <linearGradient id="mono-bg" x1="20" y1="10" x2="236" y2="246" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#BD6B44"/>
+      <stop offset="55%" stop-color="#A54F2D"/>
+      <stop offset="100%" stop-color="#8B3D20"/>
+    </linearGradient>
+    <linearGradient id="mono-left" x1="48" y1="60" x2="92" y2="196" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#FFFDF7"/>
+      <stop offset="100%" stop-color="#F6EAD9"/>
+    </linearGradient>
+    <linearGradient id="mono-right" x1="164" y1="60" x2="208" y2="196" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#F6E4D6"/>
+      <stop offset="100%" stop-color="#E4C6B3"/>
+    </linearGradient>
+    <linearGradient id="mono-wing-r" x1="204" y1="62" x2="106" y2="146" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#FFFBF4"/>
+      <stop offset="50%" stop-color="#EFE0D3"/>
+      <stop offset="100%" stop-color="#DEC6B5"/>
+    </linearGradient>
+    <linearGradient id="mono-wing-l" x1="54" y1="62" x2="128" y2="164" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#FFFDF8"/>
+      <stop offset="100%" stop-color="#F2E2D4"/>
+    </linearGradient>
+  </defs>
+  <rect x="0" y="0" width="256" height="256" rx="58" fill="url(#mono-bg)"/>
+  <rect x="2" y="2" width="252" height="252" rx="56" fill="none" stroke="#FFFFFF" stroke-opacity="0.16" stroke-width="2"/>
+  <g transform="translate(0 5)" fill="#4A1A0A" opacity="0.22">
+    <path d="M49 58 H93 L128 102 L163 58 H207 V198 H163 V125 L128 167 L93 125 V198 H49 Z"/>
+  </g>
+  <rect x="49" y="58" width="44" height="140" fill="url(#mono-left)"/>
+  <rect x="163" y="58" width="44" height="140" fill="url(#mono-right)"/>
+  <path d="M163 58 H207 L128 164 L104 134 Z" fill="url(#mono-wing-r)"/>
+  <path d="M207 58 C201 77 188 94 163 116 V58 Z" fill="#9A4828" opacity="0.1"/>
+  <path d="M110 142 L139 107 L153 128 L128 164 Z" fill="#8C4226" opacity="0.16"/>
+  <path d="M49 58 H93 L151 131 L128 164 Z" fill="url(#mono-wing-l)"/>
+  <path d="M49 58 C53 74 63 87 77 104 L49 69 Z" fill="#8C4226" opacity="0.12"/>
+</svg>

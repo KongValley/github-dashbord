@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" width="128" height="128" role="img" aria-labelledby="title">
+  <title id="title">SnapCast Logo</title>
+  <defs>
+    <linearGradient id="snapcast-bg" x1="0%" y1="0%" x2="90%" y2="75%">
+      <stop offset="0%" stop-color="#4F46E5"/>
+      <stop offset="100%" stop-color="#0EA5E9"/>
+    </linearGradient>
+  </defs>
+  <rect x="0" y="0" width="128" height="128" rx="30" fill="url(#snapcast-bg)"/>
+  <rect x="33.5" y="40" width="61" height="48" rx="4.5" fill="none" stroke="#FFFFFF" stroke-opacity="0.96" stroke-width="8.4"/>
+  <circle cx="64" cy="64" r="12.2" fill="#F43F5E"/>
+  <circle cx="60.2" cy="60.2" r="3.2" fill="#FFFFFF" fill-opacity="0.72"/>
+</svg>

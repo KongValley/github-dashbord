@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" width="256" height="256" role="img" aria-labelledby="title">
+  <title id="title">TXT 编辑器 Colourful App Icon</title>
+  <defs>
+    <linearGradient id="tile-bg" gradientUnits="userSpaceOnUse" x1="20" y1="16" x2="236" y2="240">
+      <stop offset="0%" stop-color="#1B233A"/>
+      <stop offset="100%" stop-color="#0D111D"/>
+    </linearGradient>
+    <linearGradient id="brand-grad" gradientUnits="userSpaceOnUse" x1="118" y1="49" x2="206" y2="203">
+      <stop offset="0%" stop-color="#6084FF"/>
+      <stop offset="52%" stop-color="#2B59FF"/>
+      <stop offset="100%" stop-color="#06B6D4"/>
+    </linearGradient>
+  </defs>
+  <rect x="0" y="0" width="256" height="256" rx="58" fill="url(#tile-bg)"/>
+  <rect x="2" y="2" width="252" height="252" rx="56" fill="none" stroke="#FFFFFF" stroke-opacity="0.12" stroke-width="2"/>
+  <g id="symbol">
+    <path fill="#FFFFFF" d="M118.4 66.8 H56.3 V99.4 H72.5 C72.5 90.5 78.5 87.5 87.3 87.5 H94.7 C101.4 87.5 104.4 91.2 104.4 97.9 V155.6 C104.4 164.5 99.2 170.4 90.3 170.4 H84.4 V185.2 H118.4 Z"/>
+    <path fill="url(#brand-grad)" d="M118.4 49.1 H179.1 A20.7 20.7 0 0 1 199.8 69.8 V182.3 A20.7 20.7 0 0 1 179.1 203 H118.4 V185.2 H152.5 V170.4 H146.5 C137.7 170.4 132.5 164.5 132.5 155.6 V97.9 C132.5 91.2 135.4 87.5 142.1 87.5 H149.5 C158.4 87.5 164.3 90.5 164.3 99.4 H180.6 V66.8 H118.4 Z"/>
+  </g>
+</svg>

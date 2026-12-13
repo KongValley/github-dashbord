@@ -1328,6 +1328,10 @@ button {
   background-color: var(--bg-surface-muted);
 }
 
+.lazy-image-box.is-loaded {
+  background-color: transparent;
+}
+
 .lazy-image-box.is-loading::after {
   content: '';
   position: absolute;

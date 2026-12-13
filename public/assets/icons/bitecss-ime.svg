@@ -1,0 +1,34 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" width="256" height="256" role="img" aria-labelledby="title">
+  <title id="title">bitecss-ime Logo</title>
+  <defs>
+    <linearGradient id="ime-bg" x1="0" y1="0" x2="0" y2="256" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#FFFFFF"/>
+      <stop offset="100%" stop-color="#F1F5F9"/>
+    </linearGradient>
+    <linearGradient id="ime-skirt" x1="128" y1="158" x2="128" y2="218" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#1D4ED8"/>
+      <stop offset="100%" stop-color="#17389A"/>
+    </linearGradient>
+    <linearGradient id="ime-side-l" x1="28" y1="128" x2="54" y2="128" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#1E40AF"/>
+      <stop offset="100%" stop-color="#2563EB"/>
+    </linearGradient>
+    <linearGradient id="ime-side-r" x1="202" y1="128" x2="228" y2="128" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#2563EB"/>
+      <stop offset="100%" stop-color="#1E3A8A"/>
+    </linearGradient>
+    <linearGradient id="ime-top" x1="60" y1="34" x2="196" y2="164" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#3B82F6"/>
+      <stop offset="100%" stop-color="#2563EB"/>
+    </linearGradient>
+  </defs>
+  <rect x="0" y="0" width="256" height="256" rx="58" fill="url(#ime-bg)"/>
+  <rect x="26" y="176" width="204" height="48" rx="22" fill="#0F172A" opacity="0.14"/>
+  <path d="M 44 56 Q 44 34 66 34 H 190 Q 212 34 212 56 L 228 192 Q 230 216 206 216 H 50 Q 26 216 28 192 Z" fill="url(#ime-skirt)"/>
+  <path d="M 44 56 L 52 152 L 28 192 Z" fill="url(#ime-side-l)"/>
+  <path d="M 212 56 L 204 152 L 228 192 Z" fill="url(#ime-side-r)"/>
+  <rect x="44" y="34" width="168" height="128" rx="24" fill="url(#ime-top)"/>
+  <rect x="45.5" y="35.5" width="165" height="125" rx="22.5" fill="none" stroke="#93C5FD" stroke-opacity="0.45" stroke-width="2"/>
+  <path d="M 111 58 L 128 72 L 145 58" fill="none" stroke="#FFFFFF" stroke-width="9.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <path fill="#FFFFFF" fill-rule="evenodd" d="M 103 93 C 107 83 117 79 129 79 C 145 79 153 87 153 103 V 124 C 153 128 155 129 158 129 V 138 C 151 139 144 137 142 131 C 137 137 129 140 120 140 C 107 140 99 132 99 121 C 99 109 108 104 125 102 L 140 100 V 98 C 140 91 135 88 127 88 C 120 88 115 90 113 96 L 103 93 Z M 140 109 L 126 111 C 116 113 112 116 112 121 C 112 127 116 130 123 130 C 132 130 140 124 140 115 Z"/>
+</svg>

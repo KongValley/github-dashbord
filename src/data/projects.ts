@@ -98,7 +98,7 @@ export const PROJECTS: ProjectItem[] = [
     tagline: '基于 Flutter 与 PDFium 的跨平台本地 PDF/OFD 阅读、批注与页面处理工作台。',
     summary:
       '从 Windows 桌面工作台演进至 Windows + Android 双端支持，集成 PDFium 高清渲染、完整矢量批注工具、国家标准 OFD 版式文档与电子签章解析、多标签页独立会话及密文涂黑（Redact）能力。',
-    icon: './assets/icons/pdf-editor.png',
+    icon: './assets/icons/pdf-editor.svg',
     accentColor: '#1D63EB',
     accentSoft: 'rgba(29, 99, 235, 0.12)',
     platforms: ['windows', 'android'],
@@ -173,7 +173,7 @@ export const PROJECTS: ProjectItem[] = [
     tagline: '内置可视化标注工作室与多路音画录制导出器的 Chrome 扩展，全流程本地完成处理与导出。',
     summary:
       '基于 Chrome Manifest V3、React 19 与 Tailwind CSS 4 构建的一站式网页截图与录屏工具。支持可视区、区域框选及全页滚动拼接截图，截后即入 Studio 标注画板，并支持标签页/窗口/屏幕与摄像头、系统/麦克风双音频录制及 MP4/WebM/GIF 导出。',
-    icon: './assets/icons/snapcast.png',
+    icon: './assets/icons/snapcast.svg',
     accentColor: '#5B5CEB',
     accentSoft: 'rgba(91, 92, 235, 0.12)',
     platforms: ['chrome'],
@@ -234,7 +234,7 @@ export const PROJECTS: ProjectItem[] = [
     tagline: '零广告追踪的新标签页仪表盘，集合中文时段时钟、多引擎搜索、精选壁纸、实时天气、待办便签与番茄钟。',
     summary:
       '基于 Manifest V3 与 React 19 构建的高质感浏览器起始页。集成 24/12 小时与中文时段动态时钟、多引擎切换搜索与联想建议、自定义捷径导航、12 套精选渐变/16 套纯色/Bing 及本地壁纸，以及多源天气、待办便签、番茄钟与 JSON 备份恢复。',
-    icon: './assets/icons/lumen-tab.png',
+    icon: './assets/icons/lumen-tab.svg',
     accentColor: '#4F46E5',
     accentSoft: 'rgba(79, 70, 229, 0.12)',
     platforms: ['chrome'],
@@ -295,7 +295,7 @@ export const PROJECTS: ProjectItem[] = [
     tagline: '基于 Manifest V3 与 PAC 规则引擎的 Chrome 代理切换扩展，支持 4 种模式、当前域名一键分流与 AutoProxy 导入诊断。',
     summary:
       '为日常浏览与研发调试设计的现代轻量级代理扩展。提供直接连接、智能分流、全局代理、系统代理四种工作模式，弹窗与右键菜单可一键将当前域名加入代理或直连列表，支持 HTTP/HTTPS/SOCKS5/SOCKS4 多节点管理、AutoProxy 规则导入及 PAC 脚本预览诊断。',
-    icon: './assets/icons/proxypilot.png',
+    icon: './assets/icons/proxypilot.svg',
     accentColor: '#0EA5E9',
     accentSoft: 'rgba(14, 165, 233, 0.12)',
     platforms: ['chrome'],
@@ -356,7 +356,7 @@ export const PROJECTS: ProjectItem[] = [
     tagline: '基于 Flutter 与 Kotlin 原生 InputMethodService 构建的 Android 拼音/英文输入法，支持单手模式、22,674 条离线词频与端级防窃取隐私保护。',
     summary:
       'v2.3.0 带来左/右手单手模式、独立数字行、26 键首排上滑输数字与长按候选词删除记忆；内置 22,674 条离线词频并支持全简混输、平翘舌模糊音与纠错，融合极简经典/复古像素双皮肤与 Keystore AES-256-GCM 硬件加密及零网络权限。',
-    icon: './assets/icons/bitecss-ime.png',
+    icon: './assets/icons/bitecss-ime.svg',
     accentColor: '#2563EB',
     accentSoft: 'rgba(37, 99, 235, 0.12)',
     platforms: ['android'],
@@ -418,7 +418,7 @@ export const PROJECTS: ProjectItem[] = [
     tagline: '兼具「温润纸感画布」与「轻透磨砂浮层」美学的跨平台块级 Markdown 笔记工作台。',
     summary:
       '支持打开与保存标准 UTF-8 本地 Markdown 文件，提供块级拖拽排序、行内样式浮岛、代码块高亮、PNG 长图与 A4 PDF 导出，以及离线优先的可选 Turso 三向合并云同步。',
-    icon: './assets/icons/mononote.png',
+    icon: './assets/icons/mononote.svg',
     accentColor: '#C26D4A',
     accentSoft: 'rgba(194, 109, 74, 0.12)',
     platforms: ['windows', 'android', 'web', 'macos'],
@@ -485,7 +485,7 @@ export const PROJECTS: ProjectItem[] = [
     tagline: '免配对局域网极速互传文件、照片、文件夹与剪贴板，深度适配小米澎湃超级岛实时动效。',
     summary:
       '面向 Android 与 Windows 同一 Wi-Fi / 热点环境的轻量互传工具，采用 HTTP 流式分片传输大文件零内存缓冲，同时提供扫码浏览器网页互传和 Android 16 / 小米澎湃超级岛全状态动画。',
-    icon: './assets/icons/kuaichuan.png',
+    icon: './assets/icons/kuaichuan.svg',
     accentColor: '#2563EB',
     accentSoft: 'rgba(37, 99, 235, 0.12)',
     platforms: ['windows', 'android'],
@@ -552,7 +552,7 @@ export const PROJECTS: ProjectItem[] = [
     tagline: '由 React PWA 重构而来的纯本地个人记账本，整数「分」精度存储，v4 JSON 与网页版 100% 互通。',
     summary:
       '零网络请求、零账号体系，支持自然语言智能速记、自绘收支/资产/还款多维图表、还款日历与月供反推、15 枚成就徽章及原子级防损坏落盘保护。',
-    icon: './assets/icons/jizhang.png',
+    icon: './assets/icons/jizhang.svg',
     accentColor: '#4F46E5',
     accentSoft: 'rgba(79, 70, 229, 0.12)',
     platforms: ['windows', 'android'],
@@ -619,7 +619,7 @@ export const PROJECTS: ProjectItem[] = [
     tagline: '支持 TXT、EPUB、MOBI、AZW3、Word 与文字层 PDF 的纯本地电子书库，内置 Gzip 压缩与朱砂篆刻印章。',
     summary:
       '为静心阅读打造的跨端书库：集成高鲁棒性多规则竞争分章引擎、智能段落重排、Gzip 正文压缩节省 50%-75% 空间、三套内置 OFL 中文字体及宽屏双页对开排版。',
-    icon: './assets/icons/shijuan.png',
+    icon: './assets/icons/shijuan.svg',
     accentColor: '#C1442D',
     accentSoft: 'rgba(193, 68, 45, 0.12)',
     platforms: ['windows', 'android'],
@@ -687,7 +687,7 @@ export const PROJECTS: ProjectItem[] = [
     tagline: '支持 PDF、MOBI、CBZ 与图片相册的本地漫画阅读器，含仿真纸张卷页、双页配对与加密 PDF 记忆解锁。',
     summary:
       '针对手机、折叠屏、平板与 Windows 桌面优化的深色低光漫阅工具：支持按页懒加载 100MB+ MOBI、自动裁边、拼音首字母搜书、年度阅读热力图及流式 `.mrbackup` 完整书架备份。',
-    icon: './assets/icons/manhua.png',
+    icon: './assets/icons/manhua.svg',
     accentColor: '#FFB35C',
     accentSoft: 'rgba(255, 179, 92, 0.14)',
     platforms: ['windows', 'android', 'ios', 'web'],
@@ -754,7 +754,7 @@ export const PROJECTS: ProjectItem[] = [
     tagline: '基于目标时间戳精准计时的运动倒计时与往返循环打卡应用，支持真 120Hz 高刷与小米超级岛。',
     summary:
       '支持单次倒计时与多阶段往返循环（如「高抬腿 30秒 ⇄ 深蹲 30秒」），结合 7 级运动段位 XP、近 28 天热力图、8 枚成就徽章、组间快捷休息与双端高频流畅动画。',
-    icon: './assets/icons/timmer.png',
+    icon: './assets/icons/timmer.svg',
     accentColor: '#1D63EB',
     accentSoft: 'rgba(29, 99, 235, 0.12)',
     platforms: ['windows', 'android'],
@@ -821,7 +821,7 @@ export const PROJECTS: ProjectItem[] = [
     tagline: '全程设备本地处理、零上传的智能文档扫描器，自研纯 Dart 透视矫正/去阴影/二值化管线与离线 OCR。',
     summary:
       '将手机拍歪或阴影严重的文档照本地还原为平整印刷扫描件：支持自动四角检测与放大镜微调、离线 OCR 识字、证件双面合成、书籍对开拆页、签名水印与多页 PDF 打包。',
-    icon: './assets/icons/saomiao.png',
+    icon: './assets/icons/saomiao.svg',
     accentColor: '#2563EB',
     accentSoft: 'rgba(37, 99, 235, 0.12)',
     platforms: ['windows', 'android'],
@@ -888,7 +888,7 @@ export const PROJECTS: ProjectItem[] = [
     tagline: '面向 Windows 与 Android 的极简纯 `.txt` 编辑器，原生 Win32/SAF 文件桥接、全编码转换与 OpenCC 繁转简排版。',
     summary:
       'v1.1.0–v1.1.1 全面补齐 Windows PC 原生桌面支持与 Notion × Linear 极简 UI 重设计：内置无边框桌面标题栏、工作区侧栏、MiSans 桌面字体，集成多编码原位读写、OpenCC 繁转简与小说一键排版工具。',
-    icon: './assets/icons/txt-editor.png',
+    icon: './assets/icons/txt-editor.svg',
     accentColor: '#2B59FF',
     accentSoft: 'rgba(43, 89, 255, 0.12)',
     platforms: ['windows', 'android'],
@@ -955,7 +955,7 @@ export const PROJECTS: ProjectItem[] = [
     tagline: '纯本地存储的生物制剂注射排程、部位轮换推荐、症状时间线与 PDF 就诊报告工具。',
     summary:
       '面向需要规律使用阿达木单抗、司库奇尤单抗等生物制剂的患者，提供本地 SQLite 安全档案、负荷/维持多阶段方案排程、身体部位轮换图、应用锁保护与导出 PDF 临床就诊报告。',
-    icon: './assets/icons/bioclock.png',
+    icon: './assets/icons/bioclock.svg',
     accentColor: '#2B6CB0',
     accentSoft: 'rgba(43, 108, 176, 0.12)',
     platforms: ['windows', 'android', 'ios'],

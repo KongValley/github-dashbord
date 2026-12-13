@@ -1,0 +1,57 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" width="256" height="256"><title>快传助手 Logo</title><rect width="256" height="256" rx="57.6" fill="#173DDB"/><g transform="translate(22.66 23.48) scale(0.823)" fill="#FFFFFF">
+  <title id="title">快传助手 Logo - Small Size Cut (16-24 px)</title>
+  <!-- Thicker cutouts & bolder stand stem so 16 px favicon stays crisp -->
+  <path fill="#FFFFFF" fill-rule="evenodd" d="
+    M 32 48
+    H 140
+    A 16 16 0 0 1 156 64
+    V 144
+    A 16 16 0 0 1 140 160
+    H 32
+    A 16 16 0 0 1 16 144
+    V 64
+    A 16 16 0 0 1 32 48
+    Z
+    M 46 92
+    V 116
+    H 86
+    V 134
+    L 116 104
+    L 86 74
+    V 92
+    Z
+  "/>
+  <path fill="#FFFFFF" d="
+    M 70 160
+    H 102
+    V 182
+    H 120
+    A 8 8 0 0 1 128 190
+    V 204
+    H 44
+    V 190
+    A 8 8 0 0 1 52 182
+    H 70
+    Z
+  "/>
+  <path fill="#FFFFFF" fill-rule="evenodd" d="
+    M 188 48
+    H 224
+    A 16 16 0 0 1 240 64
+    V 190
+    A 16 16 0 0 1 224 206
+    H 188
+    A 16 16 0 0 1 172 190
+    V 64
+    A 16 16 0 0 1 188 48
+    Z
+    M 232 128
+    V 152
+    H 208
+    V 170
+    L 178 140
+    L 208 110
+    V 128
+    Z
+  "/>
+</g></svg>

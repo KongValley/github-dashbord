@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" width="256" height="256" role="img" aria-labelledby="title">
+  <title id="title">PDF 编辑器 Logo</title>
+  <defs>
+    <linearGradient id="pdf-porcelain" x1="0" y1="0" x2="256" y2="256" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#FFFFFF"/>
+      <stop offset="100%" stop-color="#EEF2FB"/>
+    </linearGradient>
+    <linearGradient id="pdf-back" x1="38" y1="30" x2="174" y2="206" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#8B5CF6"/>
+      <stop offset="100%" stop-color="#4F46E5"/>
+    </linearGradient>
+    <linearGradient id="pdf-front" x1="94" y1="62" x2="222" y2="224" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#22D3EE" stop-opacity="0.9"/>
+      <stop offset="100%" stop-color="#2563EB" stop-opacity="0.95"/>
+    </linearGradient>
+    <linearGradient id="pdf-coral" x1="163" y1="165" x2="185" y2="187" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#FF7A45"/>
+      <stop offset="100%" stop-color="#F43F5E"/>
+    </linearGradient>
+  </defs>
+  <rect x="0" y="0" width="256" height="256" rx="58" fill="url(#pdf-porcelain)"/>
+  <g transform="translate(-2 0)">
+    <g transform="rotate(-10 106 115)">
+      <rect x="44" y="34" width="124" height="162" rx="28" fill="url(#pdf-back)"/>
+    </g>
+    <g transform="rotate(8 156 143)">
+      <rect x="94" y="62" width="124" height="162" rx="28" fill="url(#pdf-front)"/>
+      <path fill="#FFFFFF" fill-rule="evenodd" d="M 124 102 A 9 9 0 0 1 133 93 L 160 93 A 27 27 0 0 1 160 147 L 142 147 L 142 179 A 9 9 0 0 1 124 179 Z M 142 110 L 142 130 L 158 130 A 10 10 0 0 0 158 110 Z"/>
+      <circle cx="174" cy="176" r="11" fill="url(#pdf-coral)"/>
+    </g>
+  </g>
+</svg>
