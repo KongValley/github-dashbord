@@ -5,7 +5,7 @@
 ## 展示项目列表
 
 1. **PDF 编辑器** (`pdf-editor-flutter`) — PDF / OFD 桌面与移动阅读标注工作台 (`v2.5.0`)
-2. **SnapCast** (`chrome-screenshot`，私有仓库) — 现代化 Chrome Manifest V3 截图与录屏工作室 (`v1.0.3`)
+2. **SnapCast** (`chrome-screenshot`) — 现代化 Chrome Manifest V3 截图与录屏工作室 (`v1.0.3`)
 3. **Lumen Tab** (`chrome-new-tab`) — 纯净克制的现代化 Chrome 新标签页扩展 (`v1.4.2`)
 4. **ProxyPilot · 代理管家** (`chrome-proxy-tool`) — 高颜值现代 Chrome 智能分流代理管理扩展 (`v1.0.1`)
 5. **bitecss-ime** (`bitecss-ime`) — 现代极简隐私优先 Android 中英输入法 (`v2.3.0`)

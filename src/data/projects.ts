@@ -163,7 +163,6 @@ export const PROJECTS: ProjectItem[] = [
     folderName: 'chorme-Screenshot',
     repoName: 'chrome-screenshot',
     repoUrl: 'https://github.com/KongValley/chrome-screenshot',
-    isPrivateRepo: true,
     category: 'extension',
     categoryLabel: '浏览器扩展',
     version: 'v1.0.3',
@@ -201,7 +200,7 @@ export const PROJECTS: ProjectItem[] = [
     engineeringNotes: [
       '通过固定 manifest 公钥锁定扩展 ID（mjkebgbihpgceohhjgmfcfeomhkfjded），确保本地打包与升级存储结构一致',
       '基于 Chrome MV3 Offscreen Document、MediaRecorder 与 gifenc 管道完成高帧率媒体采集与转码',
-      '注：KongValley/chrome-screenshot 当前在 GitHub 为私有仓库，仅授权账号可拉取源码或公开资产',
+      '最小化权限声明（activeTab / tabs / scripting / storage / downloads / clipboardWrite），无需广泛站点读取权限',
     ],
     techStack: ['Chrome MV3', 'React 19', 'TypeScript 5.7', 'Vite 6.2', 'Tailwind CSS 4', 'gifenc', 'lucide-react'],
     localStorageModel: '截图与录制视频全程在本地扩展沙盒内编解码并由用户保存，用户设置存放于本地扩展存储。',
