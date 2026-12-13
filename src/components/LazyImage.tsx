@@ -10,6 +10,53 @@ interface LazyImageProps {
   rootMargin?: string;
 }
 
+/** Tracks URLs that have finished loading in this browser session to avoid re-flashing skeletons. */
+const loadedSrcCache = new Set<string>();
+
+interface ObserverEntryPool {
+  observer: IntersectionObserver;
+  callbacks: Map<Element, () => void>;
+}
+
+const observerPools = new Map<string, ObserverEntryPool>();
+
+function observeIntersection(
+  target: Element,
+  rootMargin: string,
+  onEnterView: () => void,
+): () => void {
+  let pool = observerPools.get(rootMargin);
+  if (!pool) {
+    const callbacks = new Map<Element, () => void>();
+    const observer = new IntersectionObserver(
+      (entries) => {
+        for (const entry of entries) {
+          if (entry.isIntersecting || entry.intersectionRatio > 0) {
+            const cb = callbacks.get(entry.target);
+            if (cb) {
+              callbacks.delete(entry.target);
+              observer.unobserve(entry.target);
+              cb();
+            }
+          }
+        }
+      },
+      { rootMargin, threshold: 0.01 },
+    );
+    pool = { observer, callbacks };
+    observerPools.set(rootMargin, pool);
+  }
+
+  pool.callbacks.set(target, onEnterView);
+  pool.observer.observe(target);
+
+  return () => {
+    pool!.callbacks.delete(target);
+    pool!.observer.unobserve(target);
+  };
+}
+
+/** Viewport-deferred image wrapper with a shared IntersectionObserver pool and session cache. */
 export function LazyImage({
   src,
   alt,
@@ -17,15 +64,28 @@ export function LazyImage({
   height,
   className = '',
   eager = false,
-  rootMargin = '160px 0px',
+  rootMargin = '480px 0px',
 }: LazyImageProps) {
   const boxRef = useRef<HTMLSpanElement>(null);
   const imgRef = useRef<HTMLImageElement>(null);
-  const [inView, setInView] = useState<boolean>(eager);
-  const [loaded, setLoaded] = useState<boolean>(false);
+  const prevSrcRef = useRef<string>(src);
+
+  const [inView, setInView] = useState<boolean>(() => eager || loadedSrcCache.has(src));
+  const [loaded, setLoaded] = useState<boolean>(() => loadedSrcCache.has(src));
 
   useEffect(() => {
-    if (eager) {
+    if (prevSrcRef.current === src) return;
+    prevSrcRef.current = src;
+    if (loadedSrcCache.has(src)) {
+      setInView(true);
+      setLoaded(true);
+    } else {
+      setLoaded(false);
+    }
+  }, [src]);
+
+  useEffect(() => {
+    if (eager || loadedSrcCache.has(src)) {
       setInView(true);
       return;
     }
@@ -37,31 +97,22 @@ export function LazyImage({
       return;
     }
 
-    const observer = new IntersectionObserver(
-      (entries) => {
-        for (const entry of entries) {
-          if (entry.isIntersecting || entry.intersectionRatio > 0) {
-            setInView(true);
-            observer.disconnect();
-            break;
-          }
-        }
-      },
-      { rootMargin, threshold: 0.01 }
-    );
-
-    observer.observe(target);
-    return () => observer.disconnect();
-  }, [eager, inView, rootMargin]);
+    return observeIntersection(target, rootMargin, () => setInView(true));
+  }, [eager, inView, rootMargin, src]);
 
   useEffect(() => {
+    if (!inView) return;
     const img = imgRef.current;
-    if (inView && img && img.complete && img.naturalWidth > 0) {
+    if (img && img.complete && img.naturalWidth > 0) {
+      loadedSrcCache.add(src);
       setLoaded(true);
-    } else {
-      setLoaded(false);
     }
-  }, [src, inView]);
+  }, [inView, src]);
+
+  const handleReady = () => {
+    loadedSrcCache.add(src);
+    setLoaded(true);
+  };
 
   return (
     <span
@@ -76,10 +127,10 @@ export function LazyImage({
         alt={alt}
         width={width}
         height={height}
-        loading={eager ? 'eager' : 'lazy'}
+        loading={inView ? 'eager' : 'lazy'}
         decoding="async"
-        fetchPriority={eager ? 'high' : 'low'}
-        onLoad={() => setLoaded(true)}
+        fetchPriority={eager ? 'high' : 'auto'}
+        onLoad={handleReady}
         onError={() => setLoaded(true)}
         className="lazy-image-img"
       />

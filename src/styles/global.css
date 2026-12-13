@@ -1324,6 +1324,7 @@ button {
   position: relative;
   overflow: hidden;
   flex-shrink: 0;
+  contain: layout paint;
   background-color: var(--bg-surface-muted);
 }
 
@@ -1362,7 +1363,7 @@ button {
   object-fit: cover;
   display: block;
   opacity: 0;
-  transition: opacity 220ms ease;
+  transition: opacity 150ms ease-out;
 }
 
 .lazy-image-box.is-loaded .lazy-image-img {
